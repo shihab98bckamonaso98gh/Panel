@@ -1,0 +1,59 @@
+RTX SMS - FULL FIXED BUILD
+==========================
+
+DEFAULT ADMIN LOGIN
+-------------------
+Admin URL : http://127.0.0.1:8080/adminlogin
+Username  : admin
+Password  : RTXAdmin@2026!
+
+IMPORTANT: Change the default password after first login.
+
+TERMUX / EXISTING DATABASE
+--------------------------
+1) Enter project folder:
+   cd "/storage/emulated/0/✅ RTX SMS"
+
+2) Make sure config/.env has the correct DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASS.
+
+3) Run the one-command updater/bootstrap:
+   php scripts/setup.php
+
+This command:
+- enables the Admin role
+- installs missing Admin settings
+- installs missing OTP event metadata
+- installs SMPP Admin tables
+- adds Manager/Agent Skype ID + Country profile fields
+- adds per-range Agent Request ON/OFF control
+- creates/resets the default Admin account
+- keeps existing Manager/Agent/Client data
+
+4) Start the local server:
+   php -S 0.0.0.0:8080 -t public router.php
+
+5) Open:
+   http://127.0.0.1:8080/adminlogin
+
+CHANGE ADMIN PASSWORD
+---------------------
+Run:
+   php scripts/create-admin.php admin 'YOUR_NEW_STRONG_PASSWORD' admin@example.com
+
+CUSTOM ADMIN DURING SETUP
+-------------------------
+Instead of the default account:
+   php scripts/setup.php myadmin 'MyStrongPassword@2026!' admin@example.com
+
+NOTES
+-----
+- Do NOT re-import database/schema.sql on an existing database.
+- scripts/setup.php is safe to run again for the selected Admin account; it upgrades missing schema pieces and resets that Admin password to the supplied/default password.
+- Manager can only assign Admin-provided numbers to Agents under that Manager.
+- SMS Range creation and number import are Admin-controlled.
+- Admin can keep a range visible while disabling Agent number requests for that range.
+- Agent Range Request modal supports Payment Term + Quantity 1-200.
+- Manager SMS Ranges shows pending Agent requests with Approve / Reject actions.
+- Admin Manager/Agent creation includes Username, Password, Email, Skype ID, Contact No., Name, Company, Address and Country.
+- SMPP Config and News for Agents are Admin-controlled.
+- Admin panel exposes OTP-event metadata/counts, not verification-code/message contents.
